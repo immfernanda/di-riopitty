@@ -11,3 +11,5 @@ Os registros não ficam neste repositório. A página usa as capacidades `db` e 
 * `feitos`: o que da rotina foi cumprido em cada dia
 
 Aberto fora do Claude, o arquivo mostra só o visual, sem salvar nada.
+
+`pitty.webp` é o desenho dela com o polvo, feito no Canva a partir de uma foto.

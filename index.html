@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diário da Pitty</title>
-<meta name="claude:search" content="Diário de cuidados de uma chihuahua, preenchido ao longo do dia e lido em tempo real. Quem cuida toca em um botão para registrar cocô, xixi, água, comida, remédio, passeio, soneca, humor e recados, e marca a rotina de cuidados. Mostra o resumo do dia, a linha do tempo e um texto para copiar. Visual amarelo com uma chihuahua caramelo. Pet care log, dog sitter tracker.">
+<meta name="claude:search" content="Diário de cuidados de uma chihuahua, preenchido ao longo do dia e lido em tempo real. Quem cuida toca em um botão para registrar cocô, xixi, água, comida, remédio, passeio, soneca, humor e recados, e marca a rotina de cuidados. Mostra o resumo do dia, a linha do tempo e um texto para copiar. Visual amarelo com um desenho em nanquim e aquarela de uma chihuahua branca e um polvo de pelúcia. Pet care log, dog sitter tracker.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1f130d);--ink:light-dark(#2b1a12,#fff3dc);--soft:light-dark(#6b5144,#d3b9a4);--line:light-dark(#ecdccb,#4a3225);--sun:light-dark(#ffcf33,#5a3412);--pale:light-dark(#fff4cf,#2e1d13);--pink:light-dark(#d01257,#ff7fab);--btn:light-dark(#d01257,#ff7fab);--onbtn:light-dark(#fff,#2b0a17)}
@@ -21,13 +21,13 @@ button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 input,textarea{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:9px 12px}
 .w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
-header{background:var(--sun);overflow:hidden}
+header{background:light-dark(#ffcf33,#e3b02f);color:#2b1a12;overflow:hidden}
 header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,38%);align-items:end;gap:8px}
 .top{padding-block:26px 24px;align-self:center}
 .top p{margin-top:10px;font-weight:700}
-.dog{display:block;width:100%;max-width:340px;justify-self:end}
+.dog{display:block;width:auto;height:auto;max-width:100%;max-height:310px;justify-self:end;margin-block:18px}
 .days{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:16px}
-.days button{background:var(--bg)}
+.days button{background:#fff}
 .days b{padding-inline:8px;min-width:8.5em;text-align:center}
 .sq{width:44px;padding:0;display:grid;place-items:center}
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px solid var(--line)}
@@ -74,7 +74,7 @@ fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:800;padding:0;margi
 #txt{min-height:260px;resize:vertical}
 @media(max-width:760px){main,.ro main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid button:last-child{grid-column:1/-1}}
-@media(max-width:480px){.days b{order:-1;width:100%;text-align:start;padding:0}.sum{grid-template-columns:1fr 1fr}.sum div:nth-child(-n+2){padding-bottom:0}header .w{grid-template-columns:minmax(0,1fr) 112px}}
+@media(max-width:480px){.days b{order:-1;width:100%;text-align:start;padding:0}.sum{grid-template-columns:1fr 1fr}.sum div:nth-child(-n+2){padding-bottom:0}header .w{grid-template-columns:minmax(0,1fr) 40%}}
 </style>
 </head>
 <body>
@@ -82,17 +82,7 @@ fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:800;padding:0;margi
   <div class="top"><h1>Diário da Pitty</h1><p id="live" role="status">Abrindo o diário…</p>
     <div class="days"><button class="sq" id="prev" aria-label="Dia anterior">◀</button><b id="day"></b><button class="sq" id="next" aria-label="Próximo dia">▶</button><button id="now">Hoje</button></div>
   </div>
-  <svg class="dog" viewBox="0 0 300 270" role="img" aria-label="Desenho de uma chihuahua caramelo de coleira rosa">
-    <path d="M84 270c0-52 22-84 66-84s70 32 70 84z" fill="#c07a3c"/><path d="M118 270c0-38 10-62 32-62s34 24 34 62z" fill="#ffe9c9"/>
-    <path d="M92 128C52 104 18 58 22 14c44 4 92 38 104 84z" fill="#c07a3c"/><path d="M92 112C62 90 40 60 39 34c30 8 60 34 70 62z" fill="#f3a9a0"/>
-    <path d="M208 128c40-24 74-70 70-114-44 4-92 38-104 84z" fill="#a9662d"/><path d="M208 112c30-22 52-52 53-78-30 8-60 34-70 62z" fill="#e08f88"/>
-    <path d="M150 72c46 0 74 28 74 66 0 42-34 72-74 72s-74-30-74-72c0-38 28-66 74-66z" fill="#d8924f"/>
-    <path d="M150 74c-9 16-11 40-9 62-22 8-33 24-33 40 0 22 20 34 42 34s42-12 42-34c0-16-11-32-33-40 2-22 0-46-9-62z" fill="#ffe9c9"/>
-    <circle cx="110" cy="140" r="17" fill="#2b1a12"/><circle cx="190" cy="140" r="17" fill="#2b1a12"/><circle cx="104" cy="133" r="5.5" fill="#fff"/><circle cx="184" cy="133" r="5.5" fill="#fff"/>
-    <path d="M137 160q13-8 26 0-2 14-13 16-11-2-13-16z" fill="#2b1a12"/><path d="M150 176v8m-17 2q9 9 17-2 8 11 17 2" fill="none" stroke="#2b1a12" stroke-width="4" stroke-linecap="round"/>
-    <path d="M143 191q7 5 14 0v9a7 7 0 0 1-14 0z" fill="#f0668f"/>
-    <path d="M100 211q50 28 100 0l5 14q-55 30-110 0z" fill="#d01257"/><circle cx="150" cy="240" r="12" fill="#fff"/><path d="M150 247c-9-6-7-12-3-12q2 0 3 2 1-2 3-2c4 0 6 6-3 12z" fill="#d01257"/>
-  </svg>
+  <img class="dog" src="pitty.webp" width="818" height="1200" alt="Desenho em nanquim e aquarela da Pitty segurando na boca um polvo de pelúcia maior que ela">
 </div></header>
 <div class="w">
   <section class="sum" id="sum" aria-label="Resumo do dia"></section>
