@@ -1,15 +1,13 @@
 # di-riopitty
 Atualizações de como está a Pitty dia a dia
 
-## Diário da Pitty
-`index.html` é a página inteira, publicada como artifact no Claude. Quem cuida registra durante o dia e a dona acompanha em tempo real.
+**Para ver:** https://diario-da-pitty.immfernanda.workers.dev
 
-Os registros não ficam neste repositório. A página usa as capacidades `db` e `user` do artifact, com três coleções:
+Esse link só mostra. Quem preenche usa outro link, com uma chave secreta que não fica neste repositório. O servidor confere a chave em toda gravação.
 
-* `registros`: cada coisa que aconteceu no dia
-* `cuidados`: a rotina fixa dela
-* `feitos`: o que da rotina foi cumprido em cada dia
-
-Aberto fora do Claude, o arquivo mostra só o visual, sem salvar nada.
-
-`pitty.webp` é o desenho dela com o polvo, feito no Canva a partir de uma foto.
+## Arquivos
+* `site/index.html`: a página inteira, tanto para ver quanto para preencher
+* `site/pitty.webp` e `site/capa.jpg`: o desenho dela com o polvo e a imagem que aparece ao mandar o link
+* `worker.js`: o servidor, no Cloudflare Workers
+* `esquema.sql`: as tabelas do banco (D1). As fotos e os vídeos ficam no KV, em partes de 8 MB
+* `publicar.sh`: envia a página depois de uma mudança em `site/`

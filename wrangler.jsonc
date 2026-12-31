@@ -1,0 +1,9 @@
+{
+  "name": "diario-da-pitty",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "diario-da-pitty", "database_id": "50be8052-5cbd-47b4-b9ad-5aa4026baa5a" }],
+  "kv_namespaces": [{ "binding": "KV", "id": "98de4b4fd21141778f7dc079dc540a7e" }]
+  // Segredos, fora do repositório: CHAVE (preencher) e CHAVE_SITE (enviar a página)
+}
