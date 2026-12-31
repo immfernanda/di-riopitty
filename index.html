@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diário da Pitty</title>
+<meta name="claude:search" content="Diário de cuidados de uma chihuahua, preenchido ao longo do dia e lido em tempo real. Quem cuida toca em um botão para registrar cocô, xixi, água, comida, remédio, passeio, soneca, humor e recados, e marca a rotina de cuidados. Mostra o resumo do dia, a linha do tempo e um texto para copiar. Visual amarelo com uma chihuahua caramelo. Pet care log, dog sitter tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f130d);--ink:light-dark(#2b1a12,#fff3dc);--soft:light-dark(#6b5144,#d3b9a4);--line:light-dark(#ecdccb,#4a3225);--sun:light-dark(#ffcf33,#5a3412);--pale:light-dark(#fff4cf,#2e1d13);--pink:light-dark(#d01257,#ff7fab);--btn:light-dark(#d01257,#ff7fab);--onbtn:light-dark(#fff,#2b0a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,7vw,52px)}h2{font-size:25px}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:14px;background:none;padding:8px 14px;font-weight:800}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+input,textarea{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:9px 12px}
+.w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--sun);overflow:hidden}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,38%);align-items:end;gap:8px}
+.top{padding-block:26px 24px;align-self:center}
+.top p{margin-top:10px;font-weight:700}
+.dog{display:block;width:100%;max-width:340px;justify-self:end}
+.days{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:16px}
+.days button{background:var(--bg)}
+.days b{padding-inline:8px;min-width:8.5em;text-align:center}
+.sq{width:44px;padding:0;display:grid;place-items:center}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px solid var(--line)}
+.sum div{padding:20px 12px 18px 0}
+.sum .num{font-size:clamp(23px,4vw,38px);display:block;overflow-wrap:break-word}
+.sum small{display:block;font-size:14px;color:var(--soft)}
+.sum b{font-size:15px}
+.note{background:var(--pale);border-radius:14px;padding:12px 16px;margin-top:18px}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px 48px;padding-block:28px 56px}
+.ro main{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.ro .left{order:2}.ro .wr{display:none!important}
+.left{display:grid;gap:34px;align-content:start}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.grid button{background:var(--pale);padding:12px 4px 10px;display:grid;justify-items:center;gap:5px;border-radius:18px}
+.grid button:hover{background:var(--sun)}
+.ic{width:36px;height:36px;display:block;flex:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.go{flex:none;background:var(--btn);color:var(--onbtn)}
+.lk{color:var(--pink);padding-inline:6px}
+ul{list-style:none;margin:12px 0 0;padding:0}
+#line li{border-top:2px solid var(--line)}
+#line li>button,#line li>div{width:100%;display:grid;grid-template-columns:52px 36px minmax(0,1fr);gap:12px;text-align:start;padding:12px 0;border-radius:0;font-weight:500;align-items:start}
+#line time{font-weight:800;padding-top:5px;font-size:15px}
+#line b{font-size:17px;font-weight:800;display:block;padding-top:4px}
+#line span{color:var(--soft);overflow-wrap:anywhere;white-space:pre-wrap;display:block}
+.bad b{color:var(--pink)}
+.empty{background:var(--pale);border-radius:18px;padding:24px;margin-top:14px}
+#care li{display:flex;align-items:center;gap:6px;border-top:2px solid var(--line)}
+#care label{flex:1;display:flex;gap:12px;align-items:center;min-height:52px;cursor:pointer;overflow-wrap:anywhere}
+#care input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--btn);margin:0}
+#care small{color:var(--soft);font-size:14px;margin-left:auto;flex:none}
+#addcare{display:flex;gap:8px;margin-top:12px}
+dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);width:min(480px,calc(100vw - 24px));max-height:calc(100% - 24px);padding:22px;overflow:auto}
+dialog::backdrop{background:#2b1a12a8}
+dialog form{display:grid;gap:18px}
+fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:800;padding:0;margin-bottom:7px;display:block}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{background:var(--pale)}
+.ch button[aria-pressed=true]{background:var(--btn);color:var(--onbtn)}
+.step{display:flex;align-items:center;gap:14px}.step button{background:var(--pale);font-size:24px}.step .num{font-size:32px;min-width:1.4em;text-align:center}
+.err{color:var(--pink);font-weight:800}
+#toast{position:fixed;inset:auto 16px 18px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 18px;display:flex;align-items:center;gap:8px;min-height:48px;font-weight:700;z-index:5}
+#toast button{text-decoration:underline}
+#txt{min-height:260px;resize:vertical}
+@media(max-width:760px){main,.ro main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid button:last-child{grid-column:1/-1}}
+@media(max-width:480px){.days b{order:-1;width:100%;text-align:start;padding:0}.sum{grid-template-columns:1fr 1fr}.sum div:nth-child(-n+2){padding-bottom:0}header .w{grid-template-columns:minmax(0,1fr) 112px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="top"><h1>Diário da Pitty</h1><p id="live" role="status">Abrindo o diário…</p>
+    <div class="days"><button class="sq" id="prev" aria-label="Dia anterior">◀</button><b id="day"></b><button class="sq" id="next" aria-label="Próximo dia">▶</button><button id="now">Hoje</button></div>
+  </div>
+  <svg class="dog" viewBox="0 0 300 270" role="img" aria-label="Desenho de uma chihuahua caramelo de coleira rosa">
+    <path d="M84 270c0-52 22-84 66-84s70 32 70 84z" fill="#c07a3c"/><path d="M118 270c0-38 10-62 32-62s34 24 34 62z" fill="#ffe9c9"/>
+    <path d="M92 128C52 104 18 58 22 14c44 4 92 38 104 84z" fill="#c07a3c"/><path d="M92 112C62 90 40 60 39 34c30 8 60 34 70 62z" fill="#f3a9a0"/>
+    <path d="M208 128c40-24 74-70 70-114-44 4-92 38-104 84z" fill="#a9662d"/><path d="M208 112c30-22 52-52 53-78-30 8-60 34-70 62z" fill="#e08f88"/>
+    <path d="M150 72c46 0 74 28 74 66 0 42-34 72-74 72s-74-30-74-72c0-38 28-66 74-66z" fill="#d8924f"/>
+    <path d="M150 74c-9 16-11 40-9 62-22 8-33 24-33 40 0 22 20 34 42 34s42-12 42-34c0-16-11-32-33-40 2-22 0-46-9-62z" fill="#ffe9c9"/>
+    <circle cx="110" cy="140" r="17" fill="#2b1a12"/><circle cx="190" cy="140" r="17" fill="#2b1a12"/><circle cx="104" cy="133" r="5.5" fill="#fff"/><circle cx="184" cy="133" r="5.5" fill="#fff"/>
+    <path d="M137 160q13-8 26 0-2 14-13 16-11-2-13-16z" fill="#2b1a12"/><path d="M150 176v8m-17 2q9 9 17-2 8 11 17 2" fill="none" stroke="#2b1a12" stroke-width="4" stroke-linecap="round"/>
+    <path d="M143 191q7 5 14 0v9a7 7 0 0 1-14 0z" fill="#f0668f"/>
+    <path d="M100 211q50 28 100 0l5 14q-55 30-110 0z" fill="#d01257"/><circle cx="150" cy="240" r="12" fill="#fff"/><path d="M150 247c-9-6-7-12-3-12q2 0 3 2 1-2 3-2c4 0 6 6-3 12z" fill="#d01257"/>
+  </svg>
+</div></header>
+<div class="w">
+  <section class="sum" id="sum" aria-label="Resumo do dia"></section>
+  <p class="note" id="note" hidden></p>
+  <main>
+    <div class="left">
+      <section class="wr"><h2>O que aconteceu agora?</h2><div class="grid" id="grid"></div></section>
+      <section><h2>Cuidados de todo dia</h2><ul id="care"></ul>
+        <form id="addcare" class="wr"><input id="newcare" maxlength="140" aria-label="Novo cuidado" placeholder="Escreva um cuidado dela"><button class="go">Incluir</button></form></section>
+    </div>
+    <section><div class="bar"><h2>Como foi o dia</h2><button class="go" id="share">Resumo do dia</button></div><div id="line"></div></section>
+  </main>
+</div>
+<dialog id="dlg" aria-labelledby="ttl"><form id="form" novalidate>
+  <div class="bar"><h2 id="ttl"></h2><button type="button" class="lk" id="close">Fechar</button></div>
+  <div id="fq"><span class="lab">Quantas vezes?</span><div class="step"><button type="button" class="sq" id="less" aria-label="Menos">−</button><output class="num" id="qtd">1</output><button type="button" class="sq" id="more" aria-label="Mais">+</button></div></div>
+  <fieldset id="fo"><legend id="ol"></legend><div class="ch" id="opts"></div></fieldset>
+  <fieldset><legend>Quando?</legend><div class="ch" id="when"></div><input type="time" id="hora" aria-label="Hora" style="margin-top:10px"></fieldset>
+  <div><label class="lab" for="nota" id="nl"></label><textarea id="nota" rows="2" maxlength="1000"></textarea></div>
+  <p class="err" id="err" role="alert" hidden></p>
+  <div class="bar"><button class="go" id="save">Salvar no diário</button><button type="button" class="lk" id="del">Apagar</button></div>
+</form></dialog>
+<dialog id="sh" aria-labelledby="sht"><div class="bar"><h2 id="sht">Resumo do dia</h2><button class="lk" id="shx">Fechar</button></div>
+  <p style="margin:10px 0">Copie e cole no WhatsApp da dona.</p><textarea id="txt" readonly aria-label="Texto do resumo"></textarea><button class="go" id="copy" style="margin-top:12px">Copiar texto</button></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),two=n=>String(n).padStart(2,'0');
+// q: tem contagem; o: opções; l: pergunta; p: pergunta da anotação; bad: opções que pedem atenção
+const T={
+ coco:{n:'Cocô',q:1,l:'Como estava?',o:['Normal','Mole','Diarreia','Duro','Com sangue'],bad:['Diarreia','Com sangue'],p:'Quer contar mais?'},
+ xixi:{n:'Xixi',q:1,l:'Como foi?',o:['Normal','Pouquinho','Bastante','Fora do lugar'],p:'Quer contar mais?'},
+ agua:{n:'Água',l:'Quanto tomou?',o:['Não tomou','Um pouco','Bem','Bastante'],bad:['Não tomou'],p:'Quer contar mais?'},
+ comida:{n:'Comida',l:'Quanto comeu?',o:['Não comeu','Um pouquinho','Metade','Quase tudo','Tudo'],bad:['Não comeu'],p:'O que tinha no potinho?'},
+ remedio:{n:'Remédio',l:'Ela tomou?',o:['Tomou','Tomou uma parte','Cuspiu','Não tomou'],bad:['Cuspiu','Não tomou'],p:'Qual remédio e quanto?'},
+ passeio:{n:'Passeio',l:'Quanto tempo?',o:['10 min','20 min','30 min','45 min','1 hora ou mais'],p:'Como foi?'},
+ soneca:{n:'Soneca',l:'Como dormiu?',o:['Cochilo','Sono longo','Acordou várias vezes','Não quis dormir'],p:'Onde dormiu?'},
+ humor:{n:'Humor',l:'Como ela está?',o:['Feliz','Calma','Brincalhona','Carente','Quietinha','Agitada','Com medo'],p:'Quer contar mais?'},
+ mal:{n:'Passou mal',l:'O que ela teve?',o:['Vômito','Tosse','Tremor','Coceira','Dor','Outro'],bad:'*',p:'Conte o que você viu'},
+ recado:{n:'Recado',p:'Escreva o recado'}
+};
+const I={
+ coco:'<path d="M18 5c5 2 5 5 3 7 5 0 7 4 5 7 5 1 6 10-1 10H11c-7 0-6-9-1-10-2-4 1-7 5-7 3-1 4-4 3-7z" fill="#8a5630"/><circle cx="14" cy="22" r="1.8" fill="#fff"/><circle cx="22" cy="22" r="1.8" fill="#fff"/>',
+ xixi:'<path d="M18 4c6 8 10 13 10 18a10 10 0 0 1-20 0c0-5 4-10 10-18z" fill="#f2a900"/><path d="M13 22a5 5 0 0 0 5 5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ agua:'<ellipse cx="18" cy="15" rx="13" ry="5" fill="#4db8e8"/><path d="M5 15q13 9 26 0l3 12q-16 7-32 0z" fill="#1c77b8"/>',
+ comida:'<path d="M9 9a5 5 0 0 1 7 5l6 6a5 5 0 1 1 4 7 5 5 0 1 1-7-4l-6-6a5 5 0 1 1-4-8z" fill="#c98a4b" transform="translate(-1 -1)"/>',
+ remedio:'<g transform="rotate(-45 18 18)"><rect x="4" y="11" width="28" height="14" rx="7" fill="#e8dccf"/><path d="M18 11h7a7 7 0 0 1 0 14h-7z" fill="#d01257"/></g>',
+ passeio:'<ellipse cx="18" cy="24" rx="8" ry="6.5" fill="#b06a30"/><ellipse cx="8" cy="16" rx="3.2" ry="4.2" fill="#b06a30"/><ellipse cx="14" cy="9" rx="3.2" ry="4.4" fill="#b06a30"/><ellipse cx="22" cy="9" rx="3.2" ry="4.4" fill="#b06a30"/><ellipse cx="28" cy="16" rx="3.2" ry="4.2" fill="#b06a30"/>',
+ soneca:'<path d="M22 5a13 13 0 1 0 9 20A12 12 0 0 1 22 5z" fill="#7564c9"/>',
+ humor:'<path d="M18 31C3 21 4 7 12 7q4 0 6 4 2-4 6-4c8 0 9 14-6 24z" fill="#ee5c8c"/>',
+ mal:'<rect x="4" y="4" width="28" height="28" rx="9" fill="#d01257"/><path d="M18 10v16M10 18h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',
+ recado:'<path d="M5 7h26v18H17l-8 6v-6H5z" fill="#1f9e8f"/><path d="M10 13h16M10 19h10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'
+};
+const ic=t=>`<svg class="ic" viewBox="0 0 36 36" aria-hidden="true">${I[t]||I.recado}</svg>`;
+const key=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate()),hoje=()=>key(new Date()),hm=()=>{const d=new Date();return two(d.getHours())+':'+two(d.getMinutes())};
+const move=(k,n)=>{const[a,b,c]=k.split('-').map(Number);return key(new Date(a,b-1,c+n))};
+const nomeDia=k=>{const[a,b,c]=k.split('-').map(Number),t=new Date(a,b-1,c).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}).replace('-feira','');return t[0].toUpperCase()+t.slice(1)};
+let db=null,dia=hoje(),segue=true,regs=null,cares=null,feitos=[],f=null,subs=[],timer,tt,podeEditar=true;
+
+const ordem=r=>r.noite?'':r.hora||'';
+const cres=()=>[...(regs||[])].sort((a,b)=>ordem(a).localeCompare(ordem(b))||(a.criado||0)-(b.criado||0));
+const ruim=r=>{const b=T[r.tipo]?.bad;return b==='*'||!!b?.includes(r.valor)};
+const titulo=r=>{const t=T[r.tipo]||T.recado;return t.q?`${r.qtd||1} ${t.n.toLowerCase()}${r.qtd>1?'s':''}`:t.n};
+const quando=r=>r.noite?'Noite':r.hora||'';
+
+function draw(){
+  $('day').textContent=nomeDia(dia);$('next').disabled=dia>=hoje();$('now').hidden=dia===hoje();
+  const R=cres(),of=t=>R.filter(r=>r.tipo===t),soma=t=>of(t).reduce((s,r)=>s+(+r.qtd||1),0);
+  const cont=t=>{const n=soma(t),x=of(t).filter(r=>r.noite).reduce((s,r)=>s+(+r.qtd||1),0);return[n,n?(x?x+' durante a noite':'último às '+of(t).at(-1).hora):'nenhum anotado']};
+  const ult=t=>{const l=of(t).at(-1);return l?[l.valor,l.noite?'durante a noite':'às '+l.hora]:['Sem registro','ainda não anotado']};
+  $('sum').innerHTML=[['Cocôs',...cont('coco')],['Xixis',...cont('xixi')],['Água',...ult('agua')],['Comida',...ult('comida')]].map(([a,b,c])=>`<div><b>${a}</b><span class="num">${regs?esc(b):'…'}</span><small>${regs?esc(c):''}</small></div>`).join('');
+  $('line').innerHTML=!regs?'<p class="empty">Buscando os registros…</p>':R.length?'<ul>'+R.reverse().map(r=>{
+    const g=podeEditar?'button':'div',d=[r.valor,r.nota].filter(Boolean).map(esc).join('\n');
+    return`<li class="${ruim(r)?'bad':''}"><${g} ${podeEditar?`data-id="${esc(r.id)}"`:''}><time>${esc(quando(r))}</time>${ic(r.tipo)}<div><b>${esc(titulo(r))}</b>${d?`<span>${d}</span>`:''}</div></${g}></li>`}).join('')+'</ul>'
+    :`<div class="empty"><b>Nada anotado neste dia.</b><p>${podeEditar?'Toque em um dos botões para fazer o primeiro registro.':'Assim que algo for registrado, aparece aqui sozinho.'}</p></div>`;
+  $('share').disabled=!regs;
+}
+function drawCare(){
+  $('care').innerHTML=!cares?'<li><p>Buscando…</p></li>':cares.length?cares.map(c=>{const x=feitos.find(y=>y.cid===c.id);
+    return`<li><label><input type="checkbox" id="c_${esc(c.id)}" data-c="${esc(c.id)}" ${x?'checked':''} ${podeEditar?'':'disabled'}>${esc(c.texto)}${x?`<small>${esc(x.hora)}</small>`:''}</label><button class="lk sq wr" data-rm="${esc(c.id)}" aria-label="Remover ${esc(c.texto)}">✕</button></li>`}).join('')
+    :`<li style="border:0"><p>${podeEditar?'Anote aqui as manias e a rotina dela. A lista volta todo dia, pronta para marcar.':'Nenhum cuidado na lista ainda.'}</p></li>`;
+}
+function toast(m,b,fn){clearTimeout(tt);const t=$('toast');t.textContent=m;if(b){const x=document.createElement('button');x.textContent=b;x.onclick=()=>{t.hidden=true;fn()};t.append(x)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,b?8000:4000)}
+function aviso(m){$('note').textContent=m||'';$('note').hidden=!m}
+function falha(e){
+  if(e?.code==='invalid_argument'){podeEditar=false;document.body.classList.add('ro');draw();drawCare();return'Você pode ver o diário, mas não preencher. Peça acesso de Editor.'}
+  if(e?.code==='quota_exceeded')return'O diário está cheio. Apague registros antigos para continuar.';
+  return'Não consegui salvar. Confira a internet e tente de novo.'}
+const tenta=async p=>{try{await p;return true}catch(e){toast(falha(e));return false}};
+
+function ouvir(){
+  subs.forEach(u=>u());subs=[];regs=null;feitos=[];draw();drawCare();if(!db)return;
+  clearTimeout(timer);timer=setTimeout(()=>aviso('Está demorando para carregar. Confira a internet; os registros aparecem assim que ela voltar.'),10000);
+  const erro=()=>{clearTimeout(timer);$('live').textContent='Sem conexão com o diário';aviso('A conexão com o diário caiu. Feche e abra a página de novo.')};
+  const li=s=>s.docs.map(d=>({...d.data(),id:d.id}));
+  subs.push(db.collection('registros').where('dia','==',dia).onSnapshot(s=>{
+    if(s.metadata.fromCache&&!s.docs.length)return;
+    regs=li(s);if(!s.metadata.fromCache){clearTimeout(timer);aviso('');$('live').textContent='Atualiza sozinho, na hora'}draw()},erro));
+  subs.push(db.collection('feitos').where('dia','==',dia).onSnapshot(s=>{feitos=li(s);drawCare()},erro));
+}
+const ir=k=>{dia=k;segue=k===hoje();ouvir()};
+$('prev').onclick=()=>ir(move(dia,-1));$('next').onclick=()=>ir(move(dia,1));$('now').onclick=()=>ir(hoje());
+setInterval(()=>{if(segue&&dia!==hoje()&&!f)ir(hoje())},20000);
+
+$('grid').innerHTML=Object.keys(T).map(t=>`<button data-t="${t}">${ic(t)}${T[t].n}</button>`).join('');
+$('grid').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;if(!db)return toast('Espere o diário terminar de abrir.');abrir({tipo:b.dataset.t,dia,qtd:1,valor:'',nota:'',quando:dia===hoje()?'agora':'hora',hora:hm()})};
+$('line').onclick=e=>{const b=e.target.closest('[data-id]'),r=b&&regs.find(x=>x.id===b.dataset.id);if(r)abrir({...r,nota:r.nota||'',qtd:r.qtd||1,quando:r.noite?'noite':'hora',hora:r.hora||hm()})};
+function abrir(x){f=x;const t=T[f.tipo]||T.recado;$('ttl').textContent=t.n;$('nota').value=f.nota;$('hora').value=f.hora;$('nl').textContent=t.p;$('ol').textContent=t.l||'';$('fq').hidden=!t.q;$('fo').hidden=!t.o;$('del').hidden=!f.id;$('err').hidden=true;$('save').disabled=false;pinta();if(!$('dlg').open)$('dlg').showModal()}
+function pinta(){const t=T[f.tipo]||T.recado,c=(v,n,on)=>`<button type="button" data-v="${v}" aria-pressed="${on}">${n}</button>`;
+  $('qtd').textContent=f.qtd;$('opts').innerHTML=(t.o||[]).map(o=>c(o,o,o===f.valor)).join('');
+  $('when').innerHTML=[...(!f.id&&f.dia===hoje()?[['agora','Agora']]:[]),['hora','Escolher a hora'],['noite','Durante a noite']].map(([v,n])=>c(v,n,v===f.quando)).join('');$('hora').hidden=f.quando!=='hora'}
+const pega=(id,campo)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(b){f[campo]=b.dataset.v;pinta();$(id).querySelector('[aria-pressed=true]')?.focus()}};pega('opts','valor');pega('when','quando');
+$('less').onclick=()=>{f.qtd=Math.max(1,f.qtd-1);pinta()};$('more').onclick=()=>{f.qtd=Math.min(30,f.qtd+1);pinta()};
+$('nota').oninput=e=>f.nota=e.target.value;$('hora').oninput=e=>f.hora=e.target.value;
+$('close').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{f=null};
+$('form').onsubmit=async e=>{e.preventDefault();if($('save').disabled)return;const t=T[f.tipo]||T.recado,er=m=>{$('err').textContent=m;$('err').hidden=false};
+  if(t.o&&!f.valor)return er('Escolha uma das opções: '+t.l.toLowerCase());if(!t.o&&!f.nota.trim())return er('Escreva o recado antes de salvar.');if(f.quando==='hora'&&!f.hora)return er('Diga a hora.');
+  const noite=f.quando==='noite',agora=f.quando==='agora',x=f,d={tipo:f.tipo,dia:agora?hoje():f.dia,valor:f.valor||'',nota:f.nota.trim(),noite,hora:noite?'':agora?hm():f.hora,criado:f.criado||Date.now()};if(t.q)d.qtd=f.qtd;
+  $('save').disabled=true;$('err').hidden=true;
+  try{x.id??=db.collection('registros').doc().id;await db.doc('registros/'+x.id).set(d);if(f===x)$('dlg').close();toast('Salvo no diário')}catch(z){if(f===x){er(falha(z));$('save').disabled=false}else toast(falha(z))}};
+$('del').onclick=async()=>{const{id}=f,r=regs.find(x=>x.id===id);$('dlg').close();if(!r)return;const{id:_,...d}=r;if(await tenta(db.doc('registros/'+id).delete()))toast('Registro apagado','Desfazer',()=>tenta(db.doc('registros/'+id).set(d)))};
+
+$('addcare').onsubmit=async e=>{e.preventDefault();const i=$('newcare'),v=i.value.trim();if(!v)return;if(!db||!cares)return toast('Espere o diário terminar de abrir.');i.value='';if(!await tenta(db.collection('cuidados').add({texto:v,criado:Date.now()}))&&!i.value)i.value=v};
+$('care').onchange=async e=>{const b=e.target,c=b.dataset.c;if(!c)return;b.disabled=true;const r=db.doc('feitos/'+dia+'_'+c);await tenta(b.checked?r.set({dia,cid:c,hora:hm()}):r.delete());drawCare()};
+$('care').onclick=async e=>{const id=e.target.closest('[data-rm]')?.dataset.rm;if(!id)return;const{id:_,...d}=cares.find(c=>c.id===id);if(await tenta(db.doc('cuidados/'+id).delete()))toast('Cuidado removido','Desfazer',()=>tenta(db.doc('cuidados/'+id).set(d)))};
+
+$('share').onclick=()=>{const R=cres(),n=t=>R.filter(r=>r.tipo===t).reduce((s,r)=>s+(+r.qtd||1),0);
+  const L=['*Diário da Pitty*',nomeDia(dia),'',`Cocôs: ${n('coco')}`,`Xixis: ${n('xixi')}`,'',...(R.length?R.map(r=>`*${quando(r)}* ${titulo(r)}${r.valor?': '+r.valor.toLowerCase():''}${r.nota?(r.valor?'. ':': ')+r.nota:''}`):['Nada anotado neste dia.'])];
+  if(cares?.length)L.push('','*Cuidados*',...cares.map(c=>(feitos.some(x=>x.cid===c.id)?'✅ ':'⬜ ')+c.texto));
+  $('txt').value=L.join('\n');$('copy').textContent='Copiar texto';$('sh').showModal()};
+$('shx').onclick=()=>$('sh').close();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('txt').value);$('copy').textContent='Copiado'}catch{$('txt').select();$('copy').textContent='Texto selecionado, copie por aqui'}};
+
+draw();drawCare();
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({f,dia:segue?null:dia,care:$('newcare').value}));
+async function inicia(s={}){
+  if(s.dia){dia=s.dia;segue=false}if(s.care)$('newcare').value=s.care;if(s.f)abrir(s.f);
+  const lento=setTimeout(()=>aviso('Ainda abrindo. Se demorar, confira a internet e se você entrou na sua conta Claude.'),10000);
+  const[d,u]=await Promise.all([window.claude?.use?.('db')??null,window.claude?.use?.('user')??null]);clearTimeout(lento);aviso('');
+  if(!d){$('live').textContent='Diário fechado';$('line').innerHTML='<p class="empty">Entre na sua conta Claude para ver os registros.</p>';$('care').innerHTML='';document.body.classList.add('ro');return}
+  if(await u?.can('data.write')===false){podeEditar=false;document.body.classList.add('ro')}
+  db=d;ouvir();
+  db.collection('cuidados').orderBy('criado').onSnapshot(s=>{if(s.metadata.fromCache&&!s.docs.length)return;cares=s.docs.map(x=>({...x.data(),id:x.id}));drawCare()},()=>{});
+}
+hot?.ready?hot.ready(inicia):inicia(hot?.data??{});
+}
+</script>
+</body>
+</html>
